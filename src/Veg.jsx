@@ -1,0 +1,128 @@
+import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { addToCart } from './CartSlice';
+import './Veg.css';
+import 'react-toastify/dist/ReactToastify.css';
+import { toast, ToastContainer } from 'react-toastify/unstyled';
+
+function Veg() {
+
+  const dispatch = useDispatch();
+  const cart = useSelector(state => state.cart);
+
+  const items = [
+    {
+      id: 1,
+      name: "Veg Biryani",
+      price: 120,
+      rating: "4.5",
+      time: "20-25 min",
+      image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600",
+      desc: "Delicious vegetable biryani with authentic spices."
+    },
+    {
+      id: 2,
+      name: "Masala Dosa",
+      price: 60,
+      rating: "4.3",
+      time: "15-20 min",
+      image: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600",
+      desc: "Crispy dosa served with chutney and sambar."
+    },
+    {
+      id: 3,
+      name: "Paneer Butter Masala",
+      price: 150,
+      rating: "4.6",
+      time: "20-25 min",
+      image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600",
+      desc: "Soft paneer cooked in creamy tomato gravy."
+    },
+    {
+      id: 4,
+      name: "Veg Fried Rice",
+      price: 100,
+      rating: "4.2",
+      time: "15-20 min",
+      image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600",
+      desc: "Fresh vegetables mixed with tasty rice."
+    },
+    {
+      id: 5,
+      name: "Idli Sambar",
+      price: 40,
+      rating: "4.4",
+      time: "10-15 min",
+      image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600",
+      desc: "Soft idlis served with hot sambar."
+    },
+    {
+      id: 6,
+      name: "Chole Bhature",
+      price: 90,
+      rating: "4.5",
+      time: "20-25 min",
+      image: "https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=600",
+      desc: "Spicy chickpeas served with fluffy bhature."
+    }
+  ];
+  return (
+    <div className="zomato-page">
+      <ToastContainer position="top-right" autoClose={2000} />
+
+
+      {/* Food Cards */}
+      <div className="zomato-container">
+
+        {items.map(item => (
+          <div className="zomato-card" key={item.id}>
+
+            <div className="food-image">
+              <img src={item.image} alt={item.name} />
+            </div>
+
+            <div className="food-info">
+
+              <div className="food-title">
+                <h3>{item.name}</h3>
+
+                <span className="rating">
+                  ⭐ {item.rating}
+                </span>
+              </div>
+
+              <p className="food-desc">
+                {item.desc}
+              </p>
+
+              <div className="food-details">
+                <span>₹{item.price}</span>
+                <span>🕒 {item.time}</span>
+              </div>
+
+              {/* Add To Cart Button */}
+              <div className="food-action">
+                <button
+                  className="add-btn"
+                  onClick={() => {dispatch(addToCart(item));toast.success(`Product ${item.name} added to cart successfully!`)}}
+                >
+                  ADD TO CART
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+
+      </div>
+      {/* Footer */}
+      <footer className="zomato-footer">
+        <h3>KPRIT Cafeteria</h3>
+        <p>Good Food | Great Taste | Happy Campus</p>
+        <p>© 2026 KPRIT Cafeteria</p>
+      </footer>
+
+    </div>
+  );
+}
+
+export default Veg;
